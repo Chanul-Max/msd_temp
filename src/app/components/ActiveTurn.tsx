@@ -19,28 +19,20 @@ interface ActiveTurnProps {
   onPassengerToggle: (id: string) => void;
 }
 
-export function ActiveTurn({ turnTime, passengers, onEndTurn, onOpenMap, onPassengerToggle }: ActiveTurnProps) {
-  const boardedCount = passengers.filter(p => p.boarded).length;
-  const totalCount = passengers.length;
-
+export function ActiveTurn({ turnTime, passengers, onEndTurn, onOpenMap }: ActiveTurnProps) {
   return (
     <Card className="w-full max-w-2xl mx-auto border-primary/30 shadow-2xl shadow-primary/20 border-t-4 border-t-primary">
       <CardHeader className="bg-gradient-to-r from-primary via-primary to-primary/90 text-primary-foreground shadow-lg">
-        <div className="flex items-center justify-between">
-          <div>
-            <CardTitle className="text-2xl flex items-center gap-2">
-              <Users className="w-6 h-6" />
-              Active Turn
-            </CardTitle>
-            <CardDescription className="text-primary-foreground/80 flex items-center gap-2 mt-1">
-              <Clock className="w-4 h-4" />
-              {turnTime}
-            </CardDescription>
-          </div>
-          <Badge variant="secondary" className="bg-white text-primary border-none shadow-md">
-            {boardedCount}/{totalCount} Boarded
-          </Badge>
+        <div className="flex items-center gap-2">
+          <CardTitle className="text-2xl flex items-center gap-2">
+            <Users className="w-6 h-6" />
+            Active Turn
+          </CardTitle>
         </div>
+        <CardDescription className="text-primary-foreground/80 flex items-center gap-2 mt-1">
+          <Clock className="w-4 h-4" />
+          {turnTime}
+        </CardDescription>
       </CardHeader>
 
       <CardContent className="pt-6 space-y-5">
