@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Separator } from "./ui/separator";
-import { CheckCircle2, Users, Clock, MapPin, TrendingUp, Star, ChevronDown } from "lucide-react";
+import { CheckCircle2, Users, Clock, MapPin, TrendingUp, Star, ChevronDown, ArrowLeft } from "lucide-react";
+import { Button } from "./ui/button";
 import { motion } from "motion/react";
 
 interface CompletedTurnDetailsProps {
   turnTime: string;
+  onBack?: () => void;
 }
 
 interface RouteStop {
@@ -50,9 +52,22 @@ export function CompletedTurnDetails({ turnTime }: CompletedTurnDetailsProps) {
               {turnTime}
             </CardDescription>
           </div>
-          <Badge className="bg-primary/15 text-primary border-primary/30 shadow-sm">
-            Completed
-          </Badge>
+          <div className="flex items-center gap-2">
+            {onBack && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={onBack}
+                className="gap-1 border-primary/30 hover:border-primary hover:bg-primary/10 text-primary"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                Back to Active
+              </Button>
+            )}
+            <Badge className="bg-primary/15 text-primary border-primary/30 shadow-sm">
+              Completed
+            </Badge>
+          </div>
         </div>
       </CardHeader>
       <CardContent className="pt-6">

@@ -70,7 +70,10 @@ export default function App() {
 
   const viewCompletedTurn = (turnId: string) => {
     setViewingCompletedTurn(turnId);
-    setActiveTurn(null);
+  };
+
+  const backToActiveTurn = () => {
+    setViewingCompletedTurn(null);
   };
 
   const togglePassenger = (id: string) => {
@@ -231,6 +234,7 @@ export default function App() {
             ) : viewingCompletedTurn ? (
               <CompletedTurnDetails
                 turnTime={turns.find(t => t.id === viewingCompletedTurn)?.time || ""}
+                onBack={backToActiveTurn}
               />
             ) : (
               <Card className="border-dashed border-2 border-primary/30 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent shadow-lg shadow-primary/10">
