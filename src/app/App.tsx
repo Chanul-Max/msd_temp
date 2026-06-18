@@ -189,7 +189,11 @@ export default function App() {
                             ? "border-border hover:border-primary/40 hover:shadow-md cursor-pointer"
                             : "border-border hover:border-primary/40 hover:shadow-md"
                         }`}
-                        onClick={() => turn.status === "completed" && viewCompletedTurn(turn.id)}
+                        onClick={() => {
+                          if (turn.status === "completed") {
+                            viewCompletedTurn(turn.id);
+                          }
+                        }}
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
@@ -205,7 +209,10 @@ export default function App() {
                             {turn.status === "pending" && (
                               <Button
                                 size="sm"
-                                onClick={() => startTurn(turn.id)}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  startTurn(turn.id);
+                                }}
                                 disabled={activeTurn !== null}
                                 className="bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary shadow-md shadow-primary/30 hover:shadow-lg hover:shadow-primary/40 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                               >
