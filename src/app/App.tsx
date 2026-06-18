@@ -40,7 +40,6 @@ export default function App() {
     { id: "3", time: "15:00 - 19:00",  status: "pending" },
     { id: "4", time: "19:30 - 23:00",  status: "pending" },
   ]);
-  const [errorDialog, setErrorDialog] = useState<{ open: boolean; message: string }>({ open: false, message: "" });
 
   const driverData = {
     name: "James Anderson",
@@ -54,30 +53,7 @@ export default function App() {
     totalTrips: 1247,
   };
 
-  const canStartTurn = (turnId: string): { canStart: boolean; errorMessage?: string } => {
-    const turnIndex = turns.findIndex(t => t.id === turnId);
-
-    for (let i = 0; i < turnIndex; i++) {
-      if (turns[i].status !== "completed") {
-        const incompleteTurn = turns[i];
-        return {
-          canStart: false,
-          errorMessage: `You must complete the "${incompleteTurn.time}" journey before starting this one.`,
-        };
-      }
-    }
-
-    return { canStart: true };
-  };
-
   const startTurn = (turnId: string) => {
-    const validation = canStartTurn(turnId);
-
-    if (!validation.canStart) {
-      setErrorDialog({ open: true, message: validation.errorMessage || "Cannot start this turn" });
-      return;
-    }
-
     setActiveTurn(turnId);
     setViewingCompletedTurn(null);
     setPassengers(INITIAL_PASSENGERS);
@@ -285,19 +261,6 @@ export default function App() {
         </div>
       </div>
 
-      <Dialog open={errorDialog.open} onOpenChange={(open) => setErrorDialog({ ...errorDialog, open })}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Cannot Start Turn</DialogTitle>
-          </DialogHeader>
-          <p className="text-muted-foreground py-4">{errorDialog.message}</p>
-          <div className="flex justify-end gap-2">
-            <Button onClick={() => setErrorDialog({ ...errorDialog, open: false })} className="bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary">
-              OK
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }
