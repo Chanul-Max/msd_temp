@@ -4,6 +4,7 @@ import { Input } from "./components/ui/input";
 import { Label } from "./components/ui/label";
 import { Button } from "./components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "./components/ui/dialog";
+import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogHeader, AlertDialogTitle } from "./components/ui/alert-dialog";
 import { Badge } from "./components/ui/badge";
 import { DriverProfile } from "./components/DriverProfile";
 import { ActiveTurn, Passenger } from "./components/ActiveTurn";
@@ -40,6 +41,7 @@ export default function App() {
     { id: "3", time: "15:00 - 19:00",  status: "pending" },
     { id: "4", time: "19:30 - 23:00",  status: "pending" },
   ]);
+  const [errorDialog, setErrorDialog] = useState<{ open: boolean; message: string }>({ open: false, message: "" });
 
   const driverData = {
     name: "James Anderson",
@@ -53,7 +55,30 @@ export default function App() {
     totalTrips: 1247,
   };
 
+  const canStartTurn = (turnId: string): { canStart: boolean; errorMessage?: string } => {
+    const turnIndex = turns.findIndex(t => t.id === turnId);
+
+    for (let i = 0; i < turnIndex; i++) {
+      if (turns[i].status !== "completed") {
+        const incompleteTurn = turns[i];
+        return {
+          canStart: false,
+          errorMessage: `You must complete the "${incompleteTurn.time}" journey before starting this one.`,
+        };
+      }
+    }
+
+    return { canStart: true };
+  };
+
   const startTurn = (turnId: string) => {
+    const validation = canStartTurn(turnId);
+
+    if (!validation.canStart) {
+      setErrorDialog({ open: true, message: validation.errorMessage || "Cannot start this turn" });
+      return;
+    }
+
     setActiveTurn(turnId);
     setViewingCompletedTurn(null);
     setPassengers(INITIAL_PASSENGERS);
@@ -260,6 +285,22 @@ export default function App() {
           </motion.div>
         </div>
       </div>
+
+      <AlertDialog open={errorDialog.open} onOpenChange={(open) => setErrorDialog({ ...errorDialog, open })}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Cannot Start Turn</AlertDialogTitle>
+            <AlertDialogDescription>
+              {errorDialog.message}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <div className="flex justify-end">
+            <AlertDialogAction onClick={() => setErrorDialog({ ...errorDialog, open: false })}>
+              OK
+            </AlertDialogAction>
+          </div>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
