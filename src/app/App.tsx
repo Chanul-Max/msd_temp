@@ -4,7 +4,6 @@ import { Input } from "./components/ui/input";
 import { Label } from "./components/ui/label";
 import { Button } from "./components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "./components/ui/dialog";
-import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogHeader, AlertDialogTitle } from "./components/ui/alert-dialog";
 import { Badge } from "./components/ui/badge";
 import { DriverProfile } from "./components/DriverProfile";
 import { ActiveTurn, Passenger } from "./components/ActiveTurn";
@@ -286,21 +285,19 @@ export default function App() {
         </div>
       </div>
 
-      <AlertDialog open={errorDialog.open} onOpenChange={(open) => setErrorDialog({ ...errorDialog, open })}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Cannot Start Turn</AlertDialogTitle>
-            <AlertDialogDescription>
-              {errorDialog.message}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <div className="flex justify-end">
-            <AlertDialogAction onClick={() => setErrorDialog({ ...errorDialog, open: false })}>
+      <Dialog open={errorDialog.open} onOpenChange={(open) => setErrorDialog({ ...errorDialog, open })}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Cannot Start Turn</DialogTitle>
+          </DialogHeader>
+          <p className="text-muted-foreground py-4">{errorDialog.message}</p>
+          <div className="flex justify-end gap-2">
+            <Button onClick={() => setErrorDialog({ ...errorDialog, open: false })} className="bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary">
               OK
-            </AlertDialogAction>
+            </Button>
           </div>
-        </AlertDialogContent>
-      </AlertDialog>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
