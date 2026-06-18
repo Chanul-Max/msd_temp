@@ -206,7 +206,8 @@ export default function App() {
                               <Button
                                 size="sm"
                                 onClick={() => startTurn(turn.id)}
-                                className="bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary shadow-md shadow-primary/30 hover:shadow-lg hover:shadow-primary/40 transition-all"
+                                disabled={activeTurn !== null}
+                                className="bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary shadow-md shadow-primary/30 hover:shadow-lg hover:shadow-primary/40 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                               >
                                 Start Turn
                               </Button>
@@ -223,18 +224,18 @@ export default function App() {
 
           {/* Right — Active turn / completed / empty */}
           <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}>
-            {activeTurn ? (
+            {viewingCompletedTurn ? (
+              <CompletedTurnDetails
+                turnTime={turns.find(t => t.id === viewingCompletedTurn)?.time || ""}
+                onBack={backToActiveTurn}
+              />
+            ) : activeTurn ? (
               <ActiveTurn
                 turnTime={turns.find(t => t.id === activeTurn)?.time || ""}
                 passengers={passengers}
                 onEndTurn={endTurn}
                 onOpenMap={() => setShowMapPage(true)}
                 onPassengerToggle={togglePassenger}
-              />
-            ) : viewingCompletedTurn ? (
-              <CompletedTurnDetails
-                turnTime={turns.find(t => t.id === viewingCompletedTurn)?.time || ""}
-                onBack={backToActiveTurn}
               />
             ) : (
               <Card className="border-dashed border-2 border-primary/30 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent shadow-lg shadow-primary/10">
