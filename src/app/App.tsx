@@ -70,7 +70,10 @@ export default function App() {
 
   const viewCompletedTurn = (turnId: string) => {
     setViewingCompletedTurn(turnId);
-    setActiveTurn(null);
+  };
+
+  const backToActiveTurn = () => {
+    setViewingCompletedTurn(null);
   };
 
   const togglePassenger = (id: string) => {
@@ -186,7 +189,11 @@ export default function App() {
                             ? "border-border hover:border-primary/40 hover:shadow-md cursor-pointer"
                             : "border-border hover:border-primary/40 hover:shadow-md"
                         }`}
-                        onClick={() => turn.status === "completed" && viewCompletedTurn(turn.id)}
+                        onClick={() => {
+                          if (turn.status === "completed") {
+                            viewCompletedTurn(turn.id);
+                          }
+                        }}
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
@@ -202,8 +209,12 @@ export default function App() {
                             {turn.status === "pending" && (
                               <Button
                                 size="sm"
-                                onClick={() => startTurn(turn.id)}
-                                className="bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary shadow-md shadow-primary/30 hover:shadow-lg hover:shadow-primary/40 transition-all"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  startTurn(turn.id);
+                                }}
+                                disabled={activeTurn !== null}
+                                className="bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary shadow-md shadow-primary/30 hover:shadow-lg hover:shadow-primary/40 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                               >
                                 Start Turn
                               </Button>
@@ -220,17 +231,18 @@ export default function App() {
 
           {/* Right — Active turn / completed / empty */}
           <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}>
-            {activeTurn ? (
+            {viewingCompletedTurn ? (
+              <CompletedTurnDetails
+                turnTime={turns.find(t => t.id === viewingCompletedTurn)?.time || ""}
+                onBack={backToActiveTurn}
+              />
+            ) : activeTurn ? (
               <ActiveTurn
                 turnTime={turns.find(t => t.id === activeTurn)?.time || ""}
                 passengers={passengers}
                 onEndTurn={endTurn}
                 onOpenMap={() => setShowMapPage(true)}
                 onPassengerToggle={togglePassenger}
-              />
-            ) : viewingCompletedTurn ? (
-              <CompletedTurnDetails
-                turnTime={turns.find(t => t.id === viewingCompletedTurn)?.time || ""}
               />
             ) : (
               <Card className="border-dashed border-2 border-primary/30 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent shadow-lg shadow-primary/10">
@@ -248,6 +260,7 @@ export default function App() {
           </motion.div>
         </div>
       </div>
+
     </div>
   );
 }
