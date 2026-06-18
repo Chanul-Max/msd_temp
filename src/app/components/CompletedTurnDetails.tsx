@@ -18,7 +18,7 @@ interface RouteStop {
   droppedOffPassengers: string[];
 }
 
-export function CompletedTurnDetails({ turnTime }: CompletedTurnDetailsProps) {
+export function CompletedTurnDetails({ turnTime, onBack }: CompletedTurnDetailsProps) {
   const [expandedStop, setExpandedStop] = useState<number | null>(null);
 
   const journeyData = {
